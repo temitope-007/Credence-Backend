@@ -29,3 +29,53 @@ export async function emitWebhookForStateChange(
     })
   }
 }
+export async function emitWebhookForAttestationChange(
+  webhookService: WebhookService,
+  eventType: 'attestation.added' | 'attestation.revoked',
+  payload: { address: string; attestationId?: string; verifier?: string; weight?: number; claim?: string }
+): Promise<void> {
+  await webhookService.emit(eventType, {
+    address: payload.address,
+    ...payload
+  })
+}
+
+export async function emitWebhookForScoreChange(
+  webhookService: WebhookService,
+  address: string,
+  oldScore: number | null,
+  newScore: number
+): Promise<void> {
+  if (oldScore !== newScore) {
+    await webhookService.emit('score.updated', {
+      address,
+      score: newScore
+    })
+  }
+}
+
+
+export async function emitWebhookForAttestationChange(
+  webhookService: WebhookService,
+  eventType: 'attestation.added' | 'attestation.revoked',
+  payload: { address: string; attestationId?: string; verifier?: string; weight?: number; claim?: string }
+): Promise<void> {
+  await webhookService.emit(eventType, {
+    address: payload.address,
+    ...payload
+  })
+}
+
+export async function emitWebhookForScoreChange(
+  webhookService: WebhookService,
+  address: string,
+  oldScore: number | null,
+  newScore: number
+): Promise<void> {
+  if (oldScore !== newScore) {
+    await webhookService.emit('score.updated', {
+      address,
+      score: newScore
+    })
+  }
+}
